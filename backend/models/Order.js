@@ -9,7 +9,8 @@ const orderSchema = new mongoose.Schema({
         vendorId: { type: mongoose.Schema.Types.ObjectId, ref: 'user', required: true }
     }],
     totalAmount: { type: Number, required: true },
-    status: { type: String, enum: ['Pending', 'Delivered', 'Cancelled'], default: 'Pending' },
+    status: { type: String, enum: ['Pending', 'Confirmed', 'Assigned', 'Delivered', 'Cancelled'], default: 'Pending' },
+    deliveryPartnerId: { type: mongoose.Schema.Types.ObjectId, ref: 'user' },
     address: { type: Object, required: true },
     paymentMethod: { type: String, default: "COD" },
     payment: { type: Boolean, default: false },

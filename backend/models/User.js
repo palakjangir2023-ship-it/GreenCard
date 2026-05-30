@@ -5,7 +5,7 @@ const userSchema = new mongoose.Schema({
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
     cartData: { type: Object, default: {} },
-    role: { type: String, enum: ['customer', 'vendor', 'admin'], default: 'customer' },
+    role: { type: String, enum: ['customer', 'vendor', 'admin', 'rider'], default: 'customer' },
     shopName: { type: String },
     contactDetails: { type: String },
     vendorCategory: { type: String },

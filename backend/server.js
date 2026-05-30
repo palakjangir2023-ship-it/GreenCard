@@ -52,11 +52,15 @@ import productRouter from "./routes/productRoute.js";
 import userRouter from "./routes/userRoute.js";
 import vendorRouter from "./routes/vendorRoute.js";
 import orderRouter from "./routes/orderRoute.js";
+import supportRouter from "./routes/supportRoute.js";
+import riderRouter from "./routes/riderRoute.js";
 
 app.use("/api/products", productRouter);
 app.use("/api/users", userRouter);
 app.use("/api/vendors", vendorRouter);
 app.use("/api/orders", orderRouter);
+app.use("/api/support", supportRouter);
+app.use("/api/riders", riderRouter);
 
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);

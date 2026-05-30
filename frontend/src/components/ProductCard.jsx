@@ -19,6 +19,9 @@ const ProductCard = ({ product }) => {
                 <h3 className="font-medium text-lg text-gray-800 line-clamp-2 mb-1">
                     <Link to={`/product/${productId}`}>{product.name}</Link>
                 </h3>
+                {product.netQuantity && (
+                    <span className="inline-block text-xs font-semibold text-gray-500 bg-gray-100 rounded px-2 py-0.5 mb-2">{product.netQuantity}</span>
+                )}
                 <div className="flex items-center gap-1 mb-2">
                     {[...Array(5)].map((_, i) => (
                         <span key={i} className={`text-sm ${i < product.rating ? 'text-yellow-400' : 'text-gray-300'}`}>★</span>

@@ -12,7 +12,7 @@ const createToken = (id) => {
 // Register User
 userRouter.post("/register", async (req, res) => {
     try {
-        const { name, email, password } = req.body;
+        const { name, email, password, role } = req.body;
 
         const exists = await userModel.findOne({ email });
         if (exists) {
@@ -22,7 +22,10 @@ userRouter.post("/register", async (req, res) => {
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, salt);
 
-        const newUser = new userModel({ name, email, password: hashedPassword });
+        const validRoles = ["customer", "vendor", "admin", "rider"];
+        const userRole = validRoles.includes(role) ? role : "customer";
+
+        const newUser = new userModel({ name, email, password: hashedPassword, role: userRole });
         const user = await newUser.save();
 
         const token = createToken(user._id);

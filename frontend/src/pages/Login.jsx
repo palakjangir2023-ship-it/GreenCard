@@ -14,6 +14,7 @@ const Login = () => {
     const [email, setEmail] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
+    const [role, setRole] = useState('customer');
 
     const onSubmitHandler = async (event) => {
         event.preventDefault();
@@ -33,7 +34,7 @@ const Login = () => {
                     setError(response.data.message);
                 }
             } else {
-                const response = await axios.post(backendUrl + '/api/users/register', { name, email, password });
+                const response = await axios.post(backendUrl + '/api/users/register', { name, email, password, role });
                 if (response.data.success) {
                     setToken(response.data.token);
                     setUserData(response.data.user);
@@ -96,19 +97,34 @@ const Login = () => {
                     {/* Form */}
                     <form onSubmit={onSubmitHandler} className="space-y-6">
                         {currentState === 'Sign Up' && (
-                            <div className="relative group">
-                                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-green-cart transition-colors">
-                                    <UserIcon size={20} />
+                            <>
+                                <div className="relative group">
+                                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-green-cart transition-colors">
+                                        <UserIcon size={20} />
+                                    </div>
+                                    <input 
+                                        onChange={(e) => setName(e.target.value)}
+                                        value={name}
+                                        type="text" 
+                                        placeholder="Full Name" 
+                                        className="w-full pl-12 pr-4 py-3.5 bg-gray-50/50 border border-gray-200 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-cart/50 focus:border-green-cart transition-all duration-300 text-sm"
+                                        required 
+                                    />
                                 </div>
-                                <input 
-                                    onChange={(e) => setName(e.target.value)}
-                                    value={name}
-                                    type="text" 
-                                    placeholder="Full Name" 
-                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50/50 border border-gray-200 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-cart/50 focus:border-green-cart transition-all duration-300"
-                                    required 
-                                />
-                            </div>
+
+                                <div className="space-y-1.5">
+                                    <label className="text-xs font-bold text-gray-400 uppercase ml-1">Account Role</label>
+                                    <select
+                                        value={role}
+                                        onChange={(e) => setRole(e.target.value)}
+                                        className="w-full px-4 py-3.5 bg-gray-50/50 border border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-cart/50 focus:border-green-cart transition-all duration-300 text-sm font-semibold"
+                                    >
+                                        <option value="customer">🛒 Customer</option>
+                                        <option value="vendor">🏪 Vendor / Seller</option>
+                                        <option value="rider">🛵 Delivery Rider</option>
+                                    </select>
+                                </div>
+                            </>
                         )}
 
                         <div className="relative group">

@@ -1,10 +1,11 @@
 import { useContext } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { ShopContext } from "../context/ShopContext";
 import { ProductCard } from "../components/ProductCard";
 
 const ProductDetail = () => {
     const { id } = useParams();
+    const navigate = useNavigate();
     const { products, cartItems, addToCart, removeFromCart } = useContext(ShopContext);
 
     const product = products.find(p => (p._id || p.id).toString() === id.toString());
@@ -15,6 +16,13 @@ const ProductDetail = () => {
     }
 
     const productId = product._id || product.id;
+
+    const handleBuyNow = () => {
+        if (count === 0) {
+            addToCart(productId);
+        }
+        navigate("/cart");
+    };
 
     const relatedProducts = products
         .filter(p => p.category === product.category && (p._id || p.id).toString() !== productId.toString())
@@ -38,7 +46,12 @@ const ProductDetail = () => {
 
                 {/* Right Info */}
                 <div className="md:w-1/2 flex flex-col justify-center">
-                    <span className="text-green-cart font-medium mb-2">{product.category}</span>
+                    <div className="flex items-center gap-3 mb-2">
+                        <span className="text-green-cart font-medium">{product.category}</span>
+                        {product.netQuantity && (
+                            <span className="text-xs font-bold text-gray-500 bg-gray-100 px-2.5 py-1 rounded-full">{product.netQuantity}</span>
+                        )}
+                    </div>
                     <h1 className="text-4xl font-bold text-gray-800 mb-4">{product.name}</h1>
 
                     <div className="flex items-center gap-2 mb-6">
@@ -82,7 +95,10 @@ const ProductDetail = () => {
                                 Add to Cart
                             </button>
                         )}
-                        <button className="bg-gray-800 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-gray-900 transition-colors w-full sm:w-auto text-center shadow-lg">
+                        <button
+                            onClick={handleBuyNow}
+                            className="bg-gray-800 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-gray-900 transition-colors w-full sm:w-auto text-center shadow-lg"
+                        >
                             Buy Now
                         </button>
                     </div>

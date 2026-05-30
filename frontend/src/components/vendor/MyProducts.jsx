@@ -113,7 +113,12 @@ const MyProducts = () => {
                                 </div>
                            </div>
                            <div className="p-5">
-                                <h3 className="font-bold text-gray-800 line-clamp-1 group-hover:text-green-cart transition-colors">{item.name}</h3>
+                                <div className="flex justify-between items-start gap-2">
+                                    <h3 className="font-bold text-gray-800 line-clamp-1 group-hover:text-green-cart transition-colors">{item.name}</h3>
+                                    {item.netQuantity && (
+                                        <span className="shrink-0 text-xs font-bold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-md">{item.netQuantity}</span>
+                                    )}
+                                </div>
                                 <p className="text-sm text-gray-500 line-clamp-2 mt-2 h-10">{item.description}</p>
                                 <div className="mt-4 pt-4 border-t flex justify-between items-center">
                                     <span className="text-xl font-bold text-green-cart">₹{item.price}</span>
@@ -170,6 +175,15 @@ const MyProducts = () => {
                                         <option>Meat</option>
                                     </select>
                                 </div>
+                            </div>
+                            <div className="space-y-2">
+                                <label className="text-sm font-bold text-gray-600">Net Quantity (e.g. 500g, 1 kg, 250ml)</label>
+                                <input 
+                                    required
+                                    className="w-full px-4 py-2 bg-gray-50 border rounded-xl focus:ring-2 focus:ring-green-cart/20 outline-none"
+                                    value={editingProduct.netQuantity || ""}
+                                    onChange={e => setEditingProduct({...editingProduct, netQuantity: e.target.value})}
+                                />
                             </div>
                             <div className="space-y-2">
                                 <label className="text-sm font-bold text-gray-600">Description</label>

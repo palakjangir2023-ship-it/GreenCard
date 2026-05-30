@@ -68,8 +68,11 @@ const Navbar = () => {
                             </button>
                             <div className="hidden group-hover:block absolute right-0 pt-4">
                                 <div className="bg-white border text-gray-700 rounded-xl shadow-xl p-2 w-48 overflow-hidden">
-                                    {userData?.role === 'admin' && (
+                                    {(userData?.role === 'admin' || userData?.role === 'vendor') && (
                                         <p onClick={() => navigate('/seller')} className="px-4 py-2 hover:bg-green-50 text-green-cart cursor-pointer rounded-lg transition font-medium">Seller Dashboard</p>
+                                    )}
+                                    {userData?.role === 'rider' && (
+                                        <p onClick={() => navigate('/rider')} className="px-4 py-2 hover:bg-green-50 text-green-cart cursor-pointer rounded-lg transition font-medium">Rider Dashboard</p>
                                     )}
                                     <p onClick={() => navigate('/orders')} className="px-4 py-2 hover:bg-gray-50 cursor-pointer rounded-lg transition">My Orders</p>
                                     <p onClick={logout} className="px-4 py-2 hover:bg-red-50 text-red-600 cursor-pointer rounded-lg transition font-medium">Logout</p>

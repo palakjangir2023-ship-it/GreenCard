@@ -8,10 +8,13 @@ import Cart from './pages/Cart'
 import Login from './pages/Login'
 import VendorDashboard from './pages/VendorDashboard'
 import MyOrders from './pages/MyOrders'
+import Support from './pages/Support'
+import SupportChatWidget from './components/SupportChatWidget'
+import RiderDashboard from './pages/RiderDashboard'
 
 function App() {
     return (
-        <div className="flex flex-col min-h-screen font-sans">
+        <div className="flex flex-col min-h-screen font-sans overflow-x-hidden">
             <Navbar />
             <main className="flex-grow">
                 <Routes>
@@ -23,9 +26,12 @@ function App() {
                     <Route path="/login" element={<Login />} />
                     <Route path="/seller" element={<VendorDashboard />} />
                     <Route path="/orders" element={<MyOrders />} />
+                    <Route path="/support" element={<Support />} />
+                    <Route path="/rider" element={<RiderDashboard />} />
                 </Routes>
             </main>
             <Footer />
+            <SupportChatWidget />
         </div>
     )
 }

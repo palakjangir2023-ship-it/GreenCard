@@ -14,7 +14,8 @@ const AddProduct = () => {
         description: '',
         price: '',
         category: 'Vegetables',
-        image: ''
+        image: '',
+        netQuantity: ''
     });
 
     const onSubmit = async (e) => {
@@ -27,7 +28,7 @@ const AddProduct = () => {
             });
             if (response.data.success) {
                 setSuccess(true);
-                setForm({ name: '', description: '', price: '', category: 'Vegetables', image: '' });
+                setForm({ name: '', description: '', price: '', category: 'Vegetables', image: '', netQuantity: '' });
                 fetchProducts(); // Refresh the product list for all users
                 setTimeout(() => setSuccess(false), 3000);
             } else {
@@ -74,22 +75,33 @@ const AddProduct = () => {
                     </div>
                 </div>
 
-                <div className="space-y-2">
-                    <label className="text-sm font-semibold text-gray-700">Category</label>
-                    <select 
-                        value={form.category} 
-                        onChange={e => setForm({...form, category: e.target.value})}
-                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-green-cart focus:border-green-cart focus:bg-white outline-none transition-all"
-                    >
-                        <option>Vegetables</option>
-                        <option>Fruits</option>
-                        <option>Drinks</option>
-                        <option>Instant Food</option>
-                        <option>Dairy</option>
-                        <option>Bakery</option>
-                        <option>Grains</option>
-                        <option>Meat</option>
-                    </select>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                        <label className="text-sm font-semibold text-gray-700">Category</label>
+                        <select 
+                            value={form.category} 
+                            onChange={e => setForm({...form, category: e.target.value})}
+                            className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-green-cart focus:border-green-cart focus:bg-white outline-none transition-all"
+                        >
+                            <option>Vegetables</option>
+                            <option>Fruits</option>
+                            <option>Drinks</option>
+                            <option>Instant Food</option>
+                            <option>Dairy</option>
+                            <option>Bakery</option>
+                            <option>Grains</option>
+                            <option>Meat</option>
+                        </select>
+                    </div>
+                    <div className="space-y-2">
+                        <label className="text-sm font-semibold text-gray-700">Net Quantity (e.g. 500g, 1 kg, 250ml)</label>
+                        <input 
+                            required value={form.netQuantity} 
+                            onChange={e => setForm({...form, netQuantity: e.target.value})}
+                            className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-green-cart focus:border-green-cart focus:bg-white outline-none transition-all" 
+                            placeholder="e.g. 1 kg" 
+                        />
+                    </div>
                 </div>
 
                 <div className="space-y-2">

@@ -65,6 +65,10 @@ export const ShopContextProvider = (props) => {
         }, 0);
     };
 
+    const clearCart = () => {
+        setCartItems({});
+    };
+
     const contextValue = {
         products,
         cartItems,
@@ -80,7 +84,8 @@ export const ShopContextProvider = (props) => {
         userData,
         setUserData,
         backendUrl,
-        fetchProducts // Expose this so admin can refresh after adding product
+        fetchProducts, // Expose this so admin can refresh after adding product
+        clearCart
     };
 
     return (

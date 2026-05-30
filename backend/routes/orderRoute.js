@@ -8,7 +8,7 @@ const orderRouter = express.Router();
 orderRouter.get("/userorders", authUser, async (req, res) => {
     try {
         const { userId } = req.body;
-        const orders = await orderModel.find({ userId }).sort({ date: -1 });
+        const orders = await orderModel.find({ userId }).populate('products.productId').sort({ date: -1 });
         res.json({ success: true, orders });
     } catch (error) {
         console.log(error);

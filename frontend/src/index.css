@@ -3,7 +3,10 @@
 @tailwind utilities;
 
 @layer base {
-  body {
+  html, body {
     @apply font-sans antialiased text-gray-800 bg-gray-50;
+    overflow-x: hidden;
+    width: 100%;
   }
 }
+

@@ -8,6 +8,7 @@ const productSchema = new mongoose.Schema({
     image: { type: String, required: true },
     category: { type: String, required: true },
     rating: { type: Number, default: 0 },
+    netQuantity: { type: String, default: "" },
     vendorId: { type: mongoose.Schema.Types.ObjectId, ref: 'user', required: true },
     date: { type: Date, default: Date.now }
 });
